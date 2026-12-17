@@ -49,13 +49,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 36 packages
+      # 러너 이미지에 Android SDK가 이미 설치돼 있으므로 그대로 사용합니다.
+      # (android-actions/setup-android@v3 는 최신 SDK 저장소에서 사라진 'tools'
+      #  패키지를 찾다가 실패합니다. 2026-12-17 수정)
+      - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+          set -e
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID SDK: $SDK"
+          SDKMGR="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)"
+          echo "sdkmanager: $SDKMGR"
+          [ -n "$SDKMGR" ] || { echo "::error::sdkmanager를 찾지 못했습니다."; exit 1; }
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          "$SDKMGR" --list_installed | sed -n '1,40p'
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
