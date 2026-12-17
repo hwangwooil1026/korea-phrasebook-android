@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KoreaPhrasebook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/appBackground</item>
+        <item name="android:statusBarColor">@color/statusBar</item>
+        <item name="android:navigationBarColor">@color/appBackground</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
