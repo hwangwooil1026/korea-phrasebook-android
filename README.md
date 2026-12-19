@@ -1,15 +1,15 @@
 # Korea Hidden Language Guide (`com.openhandworld.koreaphrasebook`)
 
-Korea Hidden Language Guide · Android WebView 앱 + AdMob 배너 + GitHub Actions 자동 `.aab` 빌드
+Korea Hidden Language Guide · Android WebView 앱 + AdMob 배너·전면·보상형 광고 + GitHub Actions 자동 `.aab` 빌드
 
 | 항목 | 값 |
 | --- | --- |
 | 패키지 | `com.openhandworld.koreaphrasebook` |
 | 앱 이름 | Korea Hidden Language Guide |
-| 버전 | 1.0.0 (versionCode 1) |
+| 버전 | 1.0.1 (versionCode 2) |
 | minSdk / targetSdk | 24 / 36 |
-| 광고 | Google Mobile Ads 25.6.0, 하단 배너 1개 |
-| 화면 | `app/src/main/assets/index.html` (단일 파일, 오프라인 동작) |
+| 광고 | Google Mobile Ads 25.6.0 — 하단 배너 · 전면(카테고리 전환 3회마다/90초 쿨다운/세션당 2회) · 보상형(Auto-Listen·Cheat Sheet 잠금 해제) |
+| 화면 | `app/src/main/assets/index.html` (단일 파일, 오프라인 동작). v1.0.1: 검로드 링크 제거, 📚 Korean Storybooks 탭(Google Play Books·무료 웹 가이드 외부 브라우저 연결), 보상형 편의 기능 |
 
 ## 폴더 구조
 
@@ -75,12 +75,16 @@ base64 -w 0 upload-keystore.jks > keystore.b64   # macOS: base64 -i upload-keyst
 
 ## 4) AdMob ID 넣기
 
-`app/src/main/res/values/strings.xml`의 두 줄에 실제 값을 넣습니다. **2026-12-17 발급·반영 완료**(AdMob 계정 `hwangwooil203@gmail.com`, 게시자 ID `pub-2976640665747851`).
+`app/src/main/res/values/strings.xml`의 값에 실제 값을 넣습니다. **2026-12-17 배너, 2026-12-19 전면·보상형 발급·반영 완료**(AdMob 계정 `hwangwooil203@gmail.com`, 게시자 ID `pub-2976640665747851`).
 
 ```xml
 <string name="admob_app_id" translatable="false">ca-app-pub-2976640665747851~6207097803</string>
 <string name="banner_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/6571940210</string>
+<string name="interstitial_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/4419338027</string>
+<string name="rewarded_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/6145839892</string>
 ```
+
+전면(`korea_phrasebook_interstitial_category`)·보상형(`korea_phrasebook_rewarded_unlock`) 광고 단위는 2026-12-19에 추가 발급했습니다.
 
 1. <https://admob.google.com> → **앱 → 앱 추가 → Android** → 앱 이름·패키지 `com.openhandworld.koreaphrasebook` 입력 → **앱 ID**(`ca-app-pub-…~…`) 복사.
 2. 앱 안에서 **광고 단위 → 배너** 생성 → **광고 단위 ID**(`ca-app-pub-…/…`) 복사.

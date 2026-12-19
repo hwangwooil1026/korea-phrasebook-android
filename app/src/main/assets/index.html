@@ -129,24 +129,86 @@
   .guide h3{font-size:13px;margin:16px 0 4px;font-weight:800}
   .guide p{font-size:12.5px;color:var(--muted);margin:0 0 2px}
   .guide .ex{font-size:12.5px;color:var(--text);font-weight:600}
-  .cta{
-    margin-top:14px;background:linear-gradient(140deg,#132e27,#0a1f1a);color:#fff;border-radius:18px;
-    padding:18px;box-shadow:var(--shadow)
-  }
-  .cta h2{font-size:15px;margin:0 0 4px;font-weight:800}
-  .cta p{font-size:12.5px;opacity:.8;margin:0 0 10px}
-  .cta a{
-    display:inline-block;background:#fff;color:#0a1f1a;text-decoration:none;font-size:12.5px;font-weight:800;
-    padding:10px 14px;border-radius:10px
-  }
   .notice{display:none;background:rgba(240,138,36,.12);border:1px solid rgba(240,138,36,.3);color:var(--accent);
     font-size:12px;border-radius:12px;padding:10px 13px;margin-bottom:10px}
   .notice.show{display:block}
   footer{max-width:880px;margin:0 auto;padding:18px 16px 0;font-size:11.5px;color:var(--muted);line-height:1.6}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0f1a17;color:#fff;
-    font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s;z-index:60}
+    font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s;z-index:80}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media print{.theme-btn,.tabs,.p-actions,.searchbar,.cta{display:none}}
+  [hidden]{display:none !important}
+  .tools{display:flex;gap:8px;margin:2px 0 10px}
+  .tool{
+    flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;
+    border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;
+    font:inherit;font-size:12.3px;font-weight:800;padding:10px 8px;cursor:pointer;box-shadow:var(--shadow)
+  }
+  .tool:active{transform:scale(.98)}
+  .tool .lock{font-size:9.5px;font-weight:800;letter-spacing:.04em;background:var(--accent);color:#fff;border-radius:999px;padding:1px 6px}
+  .tool .lock.open{background:var(--brand)}
+  .books-head{padding:4px 2px 10px}
+  .books-head h2{font-size:18px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+  .books-head p{font-size:12.5px;color:var(--muted);margin:0}
+  .book-list{display:flex;flex-direction:column;gap:10px}
+  .book{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+  .book-cover{
+    flex:0 0 68px;height:96px;border-radius:10px;display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(150deg,var(--c1,#0e8f72),var(--c2,#05473a));color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 6px 14px rgba(5,71,58,.22)
+  }
+  .book-body{flex:1;min-width:0}
+  .book-body h3{font-size:14px;margin:0 0 2px;font-weight:800;line-height:1.3}
+  .book-ko{font-size:12px;font-weight:700;color:var(--brand);margin:0 0 4px}
+  .book-desc{font-size:11.8px;color:var(--muted);margin:0 0 5px}
+  .book-meta{font-size:10.8px;color:var(--muted);margin:0 0 8px;font-weight:700;letter-spacing:.02em}
+  .book-btn{
+    display:inline-flex;align-items:center;gap:5px;border:0;border-radius:10px;cursor:pointer;
+    background:var(--brand);color:#fff;font:inherit;font-size:11.8px;font-weight:800;padding:8px 11px
+  }
+  .book-btn:active{transform:scale(.97)}
+  .books-note{font-size:11px;color:var(--muted);margin:10px 2px 0;line-height:1.5}
+  .books-links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .books-link{
+    display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
+    background:var(--field);color:var(--text);border-radius:12px;font:inherit;font-size:12.3px;font-weight:800;
+    padding:11px 12px;cursor:pointer;width:100%
+  }
+  .books-promo{
+    margin-top:14px;background:linear-gradient(140deg,#132e27,#0a1f1a);color:#fff;border-radius:18px;
+    padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px
+  }
+  .books-promo div{flex:1;min-width:0}
+  .books-promo h2{font-size:14.5px;margin:0 0 3px;font-weight:800}
+  .books-promo p{font-size:12px;opacity:.82;margin:0}
+  .books-promo button{
+    flex:0 0 auto;border:0;background:#fff;color:#0a1f1a;font:inherit;font-size:12.3px;font-weight:800;
+    padding:9px 12px;border-radius:10px;cursor:pointer;white-space:nowrap
+  }
+  .sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,18,14,.56)}
+  .sheet-card{
+    width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--card);color:var(--text);
+    border-radius:22px 22px 0 0;padding:18px 18px 22px;box-shadow:0 -12px 40px rgba(0,0,0,.28)
+  }
+  .sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .sheet-head h2{font-size:17px;margin:0;font-weight:800;line-height:1.3;flex:1}
+  .sheet-close{border:1px solid var(--line);background:var(--field);color:var(--muted);border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer;flex:0 0 auto}
+  .sheet-sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+  .sheet-primary{
+    display:block;width:100%;border:0;border-radius:13px;background:var(--brand);color:#fff;font:inherit;
+    font-size:14px;font-weight:800;padding:14px 12px;cursor:pointer;margin-top:4px
+  }
+  .sheet-primary:disabled{opacity:.6}
+  .sheet-secondary{display:block;width:100%;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:12px 8px 2px;cursor:pointer}
+  .sheet-msg{font-size:12px;color:var(--red);margin:10px 0 0;min-height:16px;text-align:center}
+  .sheet-reward{font-size:11.5px;color:var(--muted);text-align:center;margin:8px 0 0}
+  .cheat-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .cheat-item:first-child{border-top:0}
+  .cheat-txt{flex:1;min-width:0}
+  .cheat-ko{font-size:17px;font-weight:800;margin:0;line-height:1.3}
+  .cheat-rom{font-size:12px;font-weight:700;color:var(--brand);margin:1px 0 0}
+  .cheat-en{font-size:11.5px;color:var(--muted);margin:1px 0 0}
+  .cheat-play{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:10px;font:inherit;font-size:12px;font-weight:800;padding:8px 10px;cursor:pointer;flex:0 0 auto}
+  @media print{.theme-btn,.tabs,.p-actions,.searchbar,.tools,.books-promo{display:none}}
 </style>
 </head>
 <body>
@@ -163,7 +225,7 @@
     </div>
   </header>
 
-  <div class="searchbar">
+  <div class="searchbar" id="searchBar">
     <div class="search">
       <span class="icon">⌕</span>
       <input id="search" type="search" placeholder="Search: 공항, hello, eolmayeyo…" autocomplete="off" aria-label="표현 검색">
@@ -172,13 +234,73 @@
   </div>
 
   <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="tools" id="toolRow">
+    <button class="tool" id="btnAutoListen" type="button">🔊 Auto-Listen <span class="lock" id="lockAuto">AD</span></button>
+    <button class="tool" id="btnCheatSheet" type="button">📄 Cheat Sheet <span class="lock" id="lockCheat">AD</span></button>
+  </div>
+
+  <section id="booksView" hidden>
+    <div class="books-head">
+      <h2>📚 Korean Storybooks</h2>
+      <p>한국어와 영어를 나란히 읽는 한·영 대역 스토리북 4권. Google Play Books에서 만나보세요.</p>
+    </div>
+    <div class="book-list">
+      <article class="book">
+        <div class="book-cover" style="--c1:#0e8f72;--c2:#05473a">🐯</div>
+        <div class="book-body">
+          <h3>Korean Folktales for Beginners</h3>
+          <p class="book-ko">한국 구전설화 — 도깨비·호랑이·은혜 갚은 동물 이야기</p>
+          <p class="book-desc">20 classic Korean folktales retold in simple Korean and English, side by side.</p>
+          <p class="book-meta">20 stories · Korean + English</p>
+          <button class="book-btn" type="button" data-ext-url="https://play.google.com/store/search?q=Korean%20Folktales%20for%20Beginners&amp;c=books">Google Play Books에서 보기 →</button>
+        </div>
+      </article>
+      <article class="book">
+        <div class="book-cover" style="--c1:#d97706;--c2:#7c3d06">🐢</div>
+        <div class="book-body">
+          <h3>Aesop's Fables in Korean and English</h3>
+          <p class="book-ko">이솝 우화 — 한 편마다 교훈이 담긴 20편</p>
+          <p class="book-desc">20 timeless fables with a lesson in every story, told in Korean and English.</p>
+          <p class="book-meta">20 stories · Korean + English</p>
+          <button class="book-btn" type="button" data-ext-url="https://play.google.com/store/search?q=Aesop%27s%20Fables%20in%20Korean%20and%20English&amp;c=books">Google Play Books에서 보기 →</button>
+        </div>
+      </article>
+      <article class="book">
+        <div class="book-cover" style="--c1:#2563eb;--c2:#153a7a">🕊️</div>
+        <div class="book-body">
+          <h3>Bible Stories in Korean and English</h3>
+          <p class="book-ko">성경 이야기 — 구약 10편 · 신약 10편</p>
+          <p class="book-desc">20 well-known Bible stories from the Old and New Testament, retold in Korean and English.</p>
+          <p class="book-meta">20 stories · Korean + English</p>
+          <button class="book-btn" type="button" data-ext-url="https://play.google.com/store/search?q=Bible%20Stories%20in%20Korean%20and%20English&amp;c=books">Google Play Books에서 보기 →</button>
+        </div>
+      </article>
+      <article class="book">
+        <div class="book-cover" style="--c1:#9333ea;--c2:#4c1d75">👑</div>
+        <div class="book-body">
+          <h3>Classic Fairy Tales in Korean and English</h3>
+          <p class="book-ko">세계 명작 동화 — 오래 사랑받은 20편</p>
+          <p class="book-desc">20 classic fairy tales from around the world, in Korean and English.</p>
+          <p class="book-meta">20 stories · Korean + English</p>
+          <button class="book-btn" type="button" data-ext-url="https://play.google.com/store/search?q=Classic%20Fairy%20Tales%20in%20Korean%20and%20English&amp;c=books">Google Play Books에서 보기 →</button>
+        </div>
+      </article>
+    </div>
+    <p class="books-note">Google Play Books에서 제목으로 검색하면 찾을 수 있어요. 새 도서는 공개 준비 중일 수 있습니다. 버튼을 누르면 외부 브라우저(또는 Play 스토어 앱)에서 열려요.</p>
+    <div class="books-links">
+      <button class="books-link" type="button" data-ext-url="https://play.google.com/store/books">📖 Google Play Books 둘러보기</button>
+      <button class="books-link" type="button" data-ext-url="https://buziebeak.tistory.com/106">🇰🇷 무료 웹 가이드 — 44 Essential Korean Phrases</button>
+    </div>
+  </section>
+
   <div class="cat-intro" id="catIntro" hidden></div>
   <div class="notice" id="notice">이 브라우저에서는 발음 듣기가 지원되지 않아요. 로마자 발음을 참고해 주세요.</div>
   <p class="count" id="count"></p>
   <div class="list" id="list"></div>
   <div class="empty" id="empty" hidden>검색 결과가 없어요. 다른 단어로 찾아보세요.</div>
 
-  <details class="card">
+  <details class="card" id="guideCard">
     <summary>한국어 발음 6가지 규칙</summary>
     <div class="guide" style="padding-top:6px">
       <h3>1. 받침은 짧게 닫아요</h3>
@@ -197,10 +319,12 @@
     </div>
   </details>
 
-  <section class="cta">
-    <h2>여행 전에 통째로 익히고 싶다면</h2>
-    <p>Korea's Hidden Language 시리즈 — 상황별 회화 전자책과 오디오를 검로드에서 만나보세요.</p>
-    <a href="https://hwangwooil.gumroad.com" target="_blank" rel="noopener">전자책·오디오 보기 →</a>
+  <section class="books-promo" id="booksPromo">
+    <div>
+      <h2>📚 Korean Storybooks</h2>
+      <p>한·영 대역 스토리북 4권 — 구전설화 · 이솝 우화 · 성경 이야기 · 세계 명작 동화</p>
+    </div>
+    <button type="button" id="openBooksTab">4권 보기 →</button>
   </section>
 </div>
 
@@ -208,6 +332,31 @@
   Korea's Hidden Language · 외국인 여행자를 위한 한국어 회화 가이드<br>
   모든 표현은 여행자(손님)가 말하는 문장입니다. 발음은 한국어 표준 발음 기준의 로마자 표기예요.
 </footer>
+<div class="sheet" id="unlockSheet" hidden role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2 id="unlockTitle">🔊 Play All Phrases (Auto-Listen Mode)</h2>
+      <button class="sheet-close" id="unlockClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="sheet-sub" id="unlockSub"></p>
+    <button class="sheet-primary" id="unlockWatch" type="button">▶ Watch a short ad to unlock</button>
+    <p class="sheet-msg" id="unlockMsg"></p>
+    <p class="sheet-reward">All 44 phrases and single pronunciation stay free.</p>
+    <button class="sheet-secondary" id="unlockLater" type="button">Not now</button>
+  </div>
+</div>
+
+<div class="sheet" id="cheatSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2 id="cheatTitle">📄 Quick Survival Cheat Sheet</h2>
+      <button class="sheet-close" id="cheatClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="sheet-sub">12 must-know phrases for right now. Tap ▶ to hear the pronunciation.</p>
+    <div id="cheatList"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast">복사했어요</div>
 <noscript><div style="padding:16px;text-align:center">자바스크립트가 필요합니다.</div></noscript>
 
@@ -287,6 +436,12 @@
   ];
 
   var state = { cat: "all", q: "", slow: false, favs: loadFavs(), speaking: null };
+  // 보상형 광고로 여는 편의 기능 (이번 앱 실행(세션) 동안만 열림)
+  var unlocks = { autoListen: false, cheatSheet: false };
+  var autoPlaying = false;
+  var activePlayBtn = null;
+  var pendingReward = null;
+  var rewardTimer = null;
   var $ = function (id) { return document.getElementById(id); };
   var qsa = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   var all = [];
@@ -307,6 +462,7 @@
 
   /* ===== TTS: 앱(네이티브) → 브라우저 순서로 시도 ===== */
   var appTTS = !!(window.KoApp && typeof window.KoApp.speak === "function");
+  var appAds = !!(window.KoApp && typeof window.KoApp.showRewarded === "function");
   var webTTS = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
   var pending = null;
 
@@ -355,7 +511,7 @@
     done();
   }
 
-  function stop() {
+  function stopSpeech() {
     state.speaking = null;
     pending = null;
     if (webTTS && window.speechSynthesis) window.speechSynthesis.cancel();
@@ -363,8 +519,23 @@
     qsa(".phrase.playing").forEach(function (el) { el.classList.remove("playing"); });
   }
 
+  function idlePlayLabel() {
+    return (unlocks.autoListen ? "🔊" : "🔒") + " 연속 듣기" + (unlocks.autoListen ? "" : " · AD");
+  }
+
+  // 연속 재생을 포함한 모든 재생을 멈춥니다.
+  function stop() {
+    autoPlaying = false;
+    if (activePlayBtn) {
+      activePlayBtn.classList.remove("on");
+      activePlayBtn.textContent = idlePlayLabel();
+      activePlayBtn = null;
+    }
+    stopSpeech();
+  }
+
   function speakItem(item, cb) {
-    stop();
+    stopSpeech();
     state.speaking = item.key;
     var cards = qsa('.phrase[data-key="' + item.key + '"]');
     cards.forEach(function (c) { c.classList.add("playing"); });
@@ -376,26 +547,54 @@
     });
   }
 
+  // 단일 표현 듣기 (기존처럼 무료)
+  function playSingle(item) {
+    if (autoPlaying) stop();
+    speakItem(item);
+  }
+
+  // 연속 듣기 (보상형 광고로 잠금 해제 후 이번 세션 동안 사용)
   function playAll(items, btn) {
-    var i = 0;
     stop();
-    if (btn) { btn.classList.add("on"); btn.textContent = "재생 중…"; }
+    var i = 0;
+    autoPlaying = true;
+    activePlayBtn = btn || null;
+    if (btn) { btn.classList.add("on"); btn.textContent = "■ 재생 중지"; }
+    function finish() {
+      autoPlaying = false;
+      if (btn) { btn.classList.remove("on"); btn.textContent = idlePlayLabel(); }
+      if (activePlayBtn === btn) activePlayBtn = null;
+    }
     function next() {
-      if (i >= items.length) {
-        if (btn) { btn.classList.remove("on"); btn.textContent = "이 상황 표현 연속 듣기"; }
-        return;
-      }
+      if (!autoPlaying) return;
+      if (i >= items.length) { finish(); return; }
       var it = items[i++];
-      speakItem(it, function () { setTimeout(next, 250); });
+      speakItem(it, function () { if (autoPlaying) setTimeout(next, 250); });
     }
     next();
   }
 
   /* ===== 렌더 ===== */
+  var PHRASE_TABS = ["all", "airport", "food", "shopping", "help"];
+
+  function selectTab(cat) {
+    var prev = state.cat;
+    if (prev === cat) return;
+    state.cat = cat;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    // 상황별 카테고리 전환만 전면 광고 판단에 셉니다 (3회마다 · 90초 쿨다운 · 세션당 최대 2회는 앱이 결정).
+    if (PHRASE_TABS.indexOf(prev) !== -1 && PHRASE_TABS.indexOf(cat) !== -1 &&
+        window.KoApp && typeof window.KoApp.onCategoryChanged === "function") {
+      try { window.KoApp.onCategoryChanged(); } catch (e) {}
+    }
+  }
+
   function renderTabs() {
     var tabs = [{ id: "all", name: "전체", icon: "🌏", n: all.length }];
     DATA.forEach(function (c) { tabs.push({ id: c.id, name: c.name, icon: c.icon, n: c.items.length }); });
     tabs.push({ id: "fav", name: "저장", icon: "★", n: state.favs.length });
+    tabs.push({ id: "books", name: "Korean Storybooks", icon: "📚", n: 4 });
     var html = tabs.map(function (t) {
       return '<button class="tab" role="tab" data-cat="' + t.id + '" aria-selected="' + (state.cat === t.id) + '">' +
         t.icon + " " + t.name + '<span class="n">' + t.n + "</span></button>";
@@ -403,9 +602,7 @@
     $("tabs").innerHTML = html;
     qsa(".tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.cat = btn.getAttribute("data-cat");
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        selectTab(btn.getAttribute("data-cat"));
       });
     });
   }
@@ -427,11 +624,14 @@
     DATA.forEach(function (c) { if (c.id === state.cat) cat = c; });
     if (!cat) { box.hidden = true; return; }
     box.hidden = false;
-    var playBtn = state.cat === "fav" ? "" : '<button class="btn" type="button" id="playAll">이 상황 표현 연속 듣기</button>';
+    var playBtn = state.cat === "fav" ? "" : '<button class="btn" type="button" id="playAll">' + idlePlayLabel() + "</button>";
     box.innerHTML = "<h2>" + cat.icon + " " + cat.name + "</h2><p>" + cat.tip + "</p>" +
       '<div class="row"><span class="count" style="margin:0">' + items.length + "개 표현</span>" + playBtn + "</div>";
     var btn = $("playAll");
-    if (btn) btn.addEventListener("click", function () { playAll(items, btn); });
+    if (btn) btn.addEventListener("click", function () {
+      if (autoPlaying && activePlayBtn === btn) { stop(); return; }
+      requestFeature("autoListen", function () { playAll(items, btn); });
+    });
   }
 
   function renderList(items) {
@@ -457,7 +657,7 @@
         var key = btn.getAttribute("data-play");
         var item = null;
         all.forEach(function (x) { if (x.key === key) item = x; });
-        if (item) speakItem(item);
+        if (item) playSingle(item);
       });
     });
     qsa("[data-copy]").forEach(function (btn) {
@@ -512,10 +712,197 @@
   }
 
   function render() {
+    if (autoPlaying) stop();
+    var isBooks = state.cat === "books";
+    $("searchBar").hidden = isBooks;
+    $("toolRow").hidden = isBooks;
+    $("guideCard").hidden = isBooks;
+    $("booksPromo").hidden = isBooks;
+    $("booksView").hidden = !isBooks;
+    if (isBooks) {
+      $("catIntro").hidden = true;
+      $("count").hidden = true;
+      $("list").hidden = true;
+      $("empty").hidden = true;
+      $("list").innerHTML = "";
+      renderTabs();
+      return;
+    }
+    $("count").hidden = false;
+    $("list").hidden = false;
     var items = filtered();
     renderTabs();
     renderIntro(items);
     renderList(items);
+  }
+
+  /* ===== 보상형 광고 잠금 해제 & 치트시트 & 외부 링크 ===== */
+  var FEATURES = {
+    autoListen: {
+      icon: "🔊",
+      title: "Play All Phrases (Auto-Listen Mode)",
+      desc: "Listen to all phrases in a row, hands-free. Watch one short ad to unlock Auto-Listen for this session. All 44 phrases and single pronunciation stay free.",
+      cta: "Watch a short ad to unlock"
+    },
+    cheatSheet: {
+      icon: "📄",
+      title: "Quick Survival Cheat Sheet",
+      desc: "A one-screen card of 12 must-know phrases for urgent moments. Watch one short ad to unlock it for this session.",
+      cta: "Watch a short ad to unlock"
+    }
+  };
+  var CHEAT_KEYS = ["airport-0", "airport-1", "airport-2", "airport-4", "airport-7", "food-0", "food-4", "food-7", "shopping-0", "food-10", "help-0", "help-5"];
+
+  function updateUnlockBadges() {
+    [["autoListen", "lockAuto"], ["cheatSheet", "lockCheat"]].forEach(function (p) {
+      var el = $(p[1]);
+      if (!el) return;
+      el.textContent = unlocks[p[0]] ? "ON" : "AD";
+      el.classList.toggle("open", !!unlocks[p[0]]);
+    });
+  }
+
+  function requestFeature(feature, onGranted) {
+    if (unlocks[feature]) { onGranted(); return; }
+    // 앱 밖 미리보기(광고 브리지 없음)에서는 잠금 없이 동작
+    if (!appAds) { unlocks[feature] = true; updateUnlockBadges(); onGranted(); return; }
+    if (pendingReward) return;
+    var f = FEATURES[feature];
+    pendingReward = { feature: feature, cb: onGranted, showing: false };
+    $("unlockTitle").textContent = f.icon + " " + f.title;
+    $("unlockSub").textContent = f.desc;
+    $("unlockWatch").textContent = "▶ " + f.cta;
+    $("unlockWatch").disabled = false;
+    $("unlockMsg").textContent = "";
+    $("unlockSheet").hidden = false;
+  }
+
+  function closeUnlock() {
+    if (pendingReward && pendingReward.showing) return; // 광고가 뜨는 중에는 닫지 않음
+    pendingReward = null;
+    $("unlockSheet").hidden = true;
+  }
+
+  function watchRewardAd() {
+    if (!pendingReward || pendingReward.showing) return;
+    pendingReward.showing = true;
+    $("unlockWatch").disabled = true;
+    $("unlockWatch").textContent = "Loading ad…";
+    $("unlockMsg").textContent = "";
+    clearTimeout(rewardTimer);
+    rewardTimer = setTimeout(function () {
+      if (pendingReward && pendingReward.showing) {
+        pendingReward.showing = false;
+        $("unlockWatch").disabled = false;
+        $("unlockWatch").textContent = "▶ Try again";
+        $("unlockMsg").textContent = "The ad is taking too long. Please try again.";
+      }
+    }, 30000);
+    try {
+      window.KoApp.showRewarded(pendingReward.feature);
+    } catch (e) {
+      clearTimeout(rewardTimer);
+      pendingReward.showing = false;
+      $("unlockWatch").disabled = false;
+      $("unlockWatch").textContent = "▶ Try again";
+      $("unlockMsg").textContent = "Couldn't load an ad right now. Please try again shortly.";
+    }
+  }
+
+  window.__koRewarded = function (feature, granted, reason) {
+    var p = pendingReward;
+    if (!p || p.feature !== feature) return;
+    clearTimeout(rewardTimer);
+    if (granted) {
+      pendingReward = null;
+      unlocks[feature] = true;
+      updateUnlockBadges();
+      $("unlockSheet").hidden = true;
+      $("unlockWatch").disabled = false;
+      toast("Unlocked! 🔓");
+      if (p.cb) p.cb();
+    } else {
+      p.showing = false;
+      $("unlockWatch").disabled = false;
+      $("unlockWatch").textContent = "▶ " + FEATURES[feature].cta;
+      $("unlockMsg").textContent = (reason === "dismissed")
+        ? "Watch the whole ad to unlock this feature."
+        : "Couldn't load an ad right now. Please try again shortly.";
+    }
+  };
+
+  function openCheatSheet() {
+    requestFeature("cheatSheet", showCheatSheet);
+  }
+
+  function showCheatSheet() {
+    var html = CHEAT_KEYS.map(function (key) {
+      var it = null;
+      all.forEach(function (x) { if (x.key === key) it = x; });
+      if (!it) return "";
+      return '<div class="cheat-item">' +
+        '<div class="cheat-txt"><p class="cheat-ko">' + it.ko + "</p>" +
+        '<p class="cheat-rom">' + it.rom + "</p>" +
+        '<p class="cheat-en">' + it.en + "</p></div>" +
+        '<button class="cheat-play" type="button" data-cheat="' + it.key + '" aria-label="Play pronunciation">▶</button>' +
+        "</div>";
+    }).join("");
+    $("cheatList").innerHTML = html;
+    qsa("[data-cheat]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-cheat");
+        var item = null;
+        all.forEach(function (x) { if (x.key === key) item = x; });
+        if (item) playSingle(item);
+      });
+    });
+    $("cheatSheet").hidden = false;
+  }
+
+  function closeCheatSheet() {
+    $("cheatSheet").hidden = true;
+    stop();
+  }
+
+  function openExternal(url) {
+    if (window.KoApp && typeof window.KoApp.openExternal === "function") {
+      try { window.KoApp.openExternal(url); return; } catch (e) {}
+    }
+    window.open(url, "_blank", "noopener");
+  }
+
+  function bindUi() {
+    updateUnlockBadges();
+
+    $("btnAutoListen").addEventListener("click", function () {
+      var btn = $("btnAutoListen");
+      if (autoPlaying && activePlayBtn === btn) { stop(); return; }
+      var items = filtered();
+      if (!items.length) { toast("먼저 표현을 골라 주세요"); return; }
+      requestFeature("autoListen", function () { playAll(items, btn); });
+    });
+
+    $("btnCheatSheet").addEventListener("click", openCheatSheet);
+    $("unlockWatch").addEventListener("click", watchRewardAd);
+    $("unlockClose").addEventListener("click", closeUnlock);
+    $("unlockLater").addEventListener("click", closeUnlock);
+    $("cheatClose").addEventListener("click", closeCheatSheet);
+    $("openBooksTab").addEventListener("click", function () { selectTab("books"); });
+
+    qsa("[data-ext-url]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        openExternal(el.getAttribute("data-ext-url"));
+      });
+    });
+
+    // 바깥(어두운 배경)을 누르면 닫기
+    ["unlockSheet", "cheatSheet"].forEach(function (id) {
+      $(id).addEventListener("click", function (e) {
+        if (e.target !== $(id)) return;
+        if (id === "unlockSheet") closeUnlock(); else closeCheatSheet();
+      });
+    });
   }
 
   function boot() {
@@ -543,6 +930,7 @@
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = function () {};
     }
+    bindUi();
     render();
   }
 
@@ -552,7 +940,7 @@
     boot();
   }
 
-  window.KoreaPhrasebook = { data: DATA, all: all, speak: speak };
+  window.KoreaPhrasebook = { data: DATA, all: all, speak: speak, unlocks: unlocks };
 })();
 </script>
 </body>

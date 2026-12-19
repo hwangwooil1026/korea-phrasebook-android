@@ -3,17 +3,23 @@
     <string name="app_name">Korea Hidden Language Guide</string>
 
     <!-- ==================================================================
-         AdMob ID (실제 발급값 반영 완료 · 2026-12-17)
+         AdMob ID (실제 발급값 반영 완료 · 2026-12-17 배너 / 2026-12-19 전면·보상형 추가)
          AdMob 계정: hwangwooil203@gmail.com  /  게시자 ID: pub-2976640665747851
 
-         1) admob_app_id      : AdMob 콘솔 > 앱 > Korea Hidden Language Guide > 앱 설정 > 앱 ID
-         2) banner_ad_unit_id : AdMob 콘솔 > 앱 > 광고 단위 > korea_phrasebook_bottom_banner
+         1) admob_app_id              : AdMob 콘솔 > 앱 > Korea Hidden Language Guide > 앱 설정 > 앱 ID
+         2) banner_ad_unit_id         : 광고 단위 > korea_phrasebook_bottom_banner (배너)
+         3) interstitial_ad_unit_id   : 광고 단위 > korea_phrasebook_interstitial_category (전면)
+         4) rewarded_ad_unit_id       : 광고 단위 > korea_phrasebook_rewarded_unlock (보상형)
 
          주의: 테스트 기기에서 실제 ID로 만든 광고를 누르면 무효 트래픽으로
                계정이 정지될 수 있습니다. 테스트는 반드시 테스트 ID
                (ca-app-pub-3940256099942544~3347511713 /
-                ca-app-pub-3940256099942544/6300978111)로만 하세요.
+                ca-app-pub-3940256099942544/6300978111,
+                전면 ca-app-pub-3940256099942544/1033173712,
+                보상형 ca-app-pub-3940256099942544/5224354917)로만 하세요.
          ================================================================== -->
     <string name="admob_app_id" translatable="false">ca-app-pub-2976640665747851~6207097803</string>
     <string name="banner_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/6571940210</string>
+    <string name="interstitial_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/4419338027</string>
+    <string name="rewarded_ad_unit_id" translatable="false">ca-app-pub-2976640665747851/6145839892</string>
 </resources>
